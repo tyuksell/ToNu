@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Ajanda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs"></div>
+
+   <div id="authContainer" class="container auth-centered">
+    <div class="card auth-card">
+        <h2 style="text-align: center; margin-bottom: 25px; font-weight: 800; letter-spacing: -1px;">Dijital Ajanda</h2>
+        
+        <div class="auth-inputs">
+            <input type="email" id="authEmail" placeholder="E-posta" class="modal-content input auth-field">
+            <input type="password" id="authPassword" placeholder="Şifre" class="modal-content input auth-field">
+        </div>
+
+        <div class="modal-buttons auth-btn-group">
+            <button onclick="handleSignUp()" class="btn-cancel flex-1">Kayıt Ol</button>
+            <button onclick="handleLogin()" class="btn-save flex-1">Giriş Yap</button>
+        </div>
+    </div>
+</div>
+
+    <main id="appContent" class="container" style="display:none;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>Dijital Ajanda</h1>
+            <button onclick="handleLogout()" class="speed-btn" style="background:#ef4444; padding: 8px 15px;">Çıkış Yap</button>
+        </header>
+
+        <section class="card folder-card">
+            <h2>📁 Ders / Klasör Seçimi</h2>
+            <div class="folder-btn-group">
+                <select id="folderSelect" class="btn-secondary"></select>
+                <button onclick="addNewFolder()" class="btn-add-folder">+ Yeni Ders Klasörü Ekle</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎧 Ses Kayıtları</h2>
+            <label for="audioInput" class="btn-secondary">MP3 Seç</label>
+            <input type="file" id="audioInput" accept=".mp3" hidden>
+            <div id="audioList"></div>
+        </section>
+
+        <section class="card">
+            <h2>🖼️ Görsel Notlar</h2>
+            <label for="noteInput" class="btn-secondary">JPG Ekle</label>
+            <input type="file" id="noteInput" accept="image/jpeg" hidden>
+            <div id="noteList" class="grid-container"></div>
+        </section>
+    </main>
+
+    <div id="imageModal" class="modal">
+        <span class="close-lightbox" onclick="closeImageModal()">&times;</span>
+        <div class="lightbox-container" id="zoomContainer">
+            <img id="fullImage" src="" alt="Önizleme">
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" style="font-size: 3rem; margin-bottom: 10px;">⚠️</div>
+            <h3>Emin misiniz?</h3>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin: 15px 0;">Bu kayıt buluttan kalıcı olarak silinecektir.</p>
+            <div class="modal-buttons">
+                <button onclick="closeDeleteModal()" class="btn-cancel">Vazgeç</button>
+                <button id="confirmDeleteBtn" class="btn-save" style="background: #ef4444;">Evet, Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="inputModal" class="modal">
+        <div class="modal-content">
+            <h3 id="inputModalTitle">Yeni Kayıt</h3>
+            <input type="text" id="inputModalField" placeholder="Buraya yazın...">
+            <div class="modal-buttons">
+                <button onclick="closeInputModal()" class="btn-cancel">İptal</button>
+                <button id="inputModalSaveBtn" class="btn-save">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
